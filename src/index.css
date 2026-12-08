@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+
+  --color-vinho-950: #2d0b17;
+  --color-vinho-900: #3a0f1e;
+  --color-vinho-800: #4a1225;
+  --color-vinho-700: #571229;
+  --color-ouro: #d9985a;
+  --color-bronze: #94582f;
+  --color-creme: #f5ede5;
+  --color-papel: #fbf7f1;
+  --color-tinta: #4a1226;
+  --color-cinza-vinho: #6d555a;
+  --color-linha: #d8cbc1;
+}
+
+/* Espaçamento lateral padrão e largura máxima do conteúdo */
+@utility gutter {
+  padding-inline: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+@utility frame {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+/* Recuo do conteúdo para abrir espaço ao rótulo vertical da seção (desktop) */
+@utility content-inset {
+  @media (min-width: 64rem) {
+    padding-left: clamp(5rem, 9vw, 8.5rem);
+  }
+}
+
+@utility vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Linhas diagonais finas do fundo da seção de atuação */
+@utility bg-diagonais {
+  background-image: repeating-linear-gradient(
+    114deg,
+    transparent 0,
+    transparent 86px,
+    rgb(255 255 255 / 0.035) 86px,
+    rgb(255 255 255 / 0.035) 87px
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-vinho-900);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  ::selection {
+    background: var(--color-ouro);
+    color: var(--color-vinho-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ouro);
+    outline-offset: 4px;
+  }
+}
+
+/* Único momento de movimento "automático": a abertura da página */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rise {
+  opacity: 0;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.9s cubic-bezier(0.3, 0.6, 0.2, 1) forwards;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.fade-in {
+  animation: fade 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise {
+    opacity: 1;
+    animation: none;
+  }
+  .draw {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .fade-in {
+    animation: none;
+  }
+}
