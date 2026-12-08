@@ -26,43 +26,6 @@ Site institucional da advogada **Sandra Cardoso Allara** (OAB/SP 184.852), espec
 ├── package.json · tsconfig.json · vite.config.ts
 ```
 
-## Como executar
-
-Requer Node.js 18 ou superior.
-
-```bash
-npm install
-npm run dev        # desenvolvimento em http://localhost:5173
-npm run build      # verificação de tipos + build de produção em /dist
-npm run preview    # visualiza o build localmente
-```
-
-## Como editar o conteúdo
-
-Telefone, e-mail, OAB, textos dos serviços e dos diferenciais ficam em `src/data/site.ts`.
-As mensagens pré-preenchidas do WhatsApp também são definidas ali (cada serviço da seção "Atuação" abre uma conversa já com o assunto).
-
-## Como publicar no GitHub
-
-```bash
-git init
-git add .
-git commit -m "Site institucional Sandra Cardoso Allara"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git
-git push -u origin main
-```
-
-> Rode `npm install` antes do primeiro commit e inclua o `package-lock.json` gerado: o workflow de publicação usa `npm ci`.
-
-### GitHub Pages (opcional)
-
-1. No repositório, abra **Settings → Pages**.
-2. Em **Build and deployment → Source**, escolha **GitHub Actions**.
-3. A cada `push` na branch `main`, o workflow `.github/workflows/deploy.yml` publica o site.
-
-O site fica disponível em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
-O `base: "./"` em `vite.config.ts` já deixa o build compatível com esse endereço.
 
 ## Decisões de design
 
